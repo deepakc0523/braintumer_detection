@@ -1,0 +1,6 @@
+dataset/
+uploads/
+*.pth
+__pycache/
+.vscode/
+.history/

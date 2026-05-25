@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEREBRO // AI Brain Tumor Detection Portal</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Training History -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <div class="decor-blob blob-1"></div>
+    <div class="decor-blob blob-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain-circuit brain-logo-icon"></i>
+                <h2>BRAIN TUMOR<span>detection</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#detection" class="active"><i class="fa-solid fa-microscope"></i> MRI Diagnosis</a>
+                <a href="#training"><i class="fa-solid fa-sliders"></i> Model Training</a>
+                <a href="#about"><i class="fa-solid fa-circle-info"></i> System Architecture</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator model-status-dot connected"></div>
+                <div class="status-details">
+                    <p class="status-title">Model Status</p>
+                    <p class="status-desc" id="model-status-text">Loading model...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="app-header">
+                <div>
+                    <h1>AI-Powered Neuro-Imaging Classifier</h1>
+                    <p class="subtitle">Deep Learning Diagnosis & Segmentation Mapping System</p>
+                </div>
+                <div class="header-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Secured FDA Class II Simulation
+                </div>
+            </header>
+
+            <!-- SECTION 1: MRI DIAGNOSIS -->
+            <section id="detection" class="tab-content active">
+                <div class="grid-layout">
+
+                    <!-- Col 1: Scan Upload / Sample Scans -->
+                    <div class="glass-panel main-uploader">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-circle-plus"></i> Import MRI Scan</h3>
+                            <span class="badge">JPG / PNG grayscale</span>
+                        </div>
+
+                        <div class="dropzone" id="dropzone">
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                            <div class="dropzone-content">
+                                <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                                <p class="dropzone-text">Drag & drop brain MRI slice here</p>
+                                <p class="dropzone-sub">or click to browse local files</p>
+                            </div>
+                            <div class="scan-laser" id="laser"></div>
+                        </div>
+
+                        <div class="sample-drawer">
+                            <h4><i class="fa-solid fa-box-open"></i> Fast Test Samples</h4>
+                            <p class="sample-hint">Click a synthetic MRI scan to test the model instantly:</p>
+                            <div class="sample-grid" id="sample-scans-container">
+                                <!-- Sample Scans Loaded Dynamically -->
+                                <div class="sample-skeleton"></div>
+                                <div class="sample-skeleton"></div>
+                                <div class="sample-skeleton"></div>
+                                <div class="sample-skeleton"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Col 2: Diagnostic Results & Heatmap -->
+                    <div class="glass-panel result-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-square-poll-vertical"></i> Analysis & Mapping</h3>
+                            <span class="badge highlight" id="predict-time">Awaiting Scan</span>
+                        </div>
+
+                        <div class="result-placeholder" id="result-placeholder">
+                            <i class="fa-solid fa-radiation pulse-icon"></i>
+                            <p>Upload a brain MRI scan or select a sample image to view deep learning tumor localization
+                                mapping.</p>
+                        </div>
+
+                        <div class="result-details hidden" id="result-details">
+                            <div class="mri-comparison">
+                                <div class="mri-box">
+                                    <span>Original Scan</span>
+                                    <img id="orig-mri-view" src="" alt="Original MRI">
+                                </div>
+                                <div class="mri-box">
+                                    <span>Grad-CAM Activation Map</span>
+                                    <img id="overlay-mri-view" src="" alt="Grad-CAM Hotspot">
+                                    <div class="map-legend">
+                                        <div class="legend-bar"></div>
+                                        <div class="legend-labels">
+                                            <span>Normal Tissue</span>
+                                            <span>Tumor Concentration</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="prediction-breakdown">
+                                <h4>Detection Probability Distribution</h4>
+                                <div class="bar-chart-container" id="bar-chart-container">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: MODEL TRAINING -->
+            <section id="training" class="tab-content">
+                <div class="grid-layout cols-equal">
+                    <!-- Left: Control Panel -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-circle-play"></i> Model Training Engine</h3>
+                        </div>
+
+                        <div class="training-controller">
+                            <p class="info-block text-muted">
+                                You can train the CNN classifier directly from this dashboard. This script will train on
+                                160 synthetic gray MRI images generated on-the-fly and validate on 40 images to optimize
+                                weights.
+                            </p>
+
+                            <div class="form-group">
+                                <label for="epochs-input">Training Epochs</label>
+                                <div class="slider-container">
+                                    <input type="range" id="epochs-input" min="5" max="30" value="10" step="5">
+                                    <span class="slider-val" id="epochs-val">10</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="btn-start-train">
+                                <i class="fa-solid fa-microchip"></i> Start Model Training
+                            </button>
+
+                            <hr class="divider">
+
+                            <div class="live-training-status">
+                                <h4>Live Status Feed</h4>
+                                <div class="status-card">
+                                    <div class="status-card-header">
+                                        <span id="train-status-badge" class="badge-status idle">Idle</span>
+                                        <span class="text-accent" id="train-progress-text">0%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="train-progress-bar" style="width: 0%;"></div>
+                                    </div>
+                                    <p class="status-log" id="train-log-msg">Awaiting activation signal...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Metrics -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> Optimization Convergence</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="train-chart"></canvas>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-title">Training Loss</span>
+                                <span class="metric-value" id="val-loss-metric">N/A</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-title">Validation Accuracy</span>
+                                <span class="metric-value highlight" id="val-acc-metric">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SYSTEM ARCHITECTURE -->
+            <section id="about" class="tab-content">
+                <div class="glass-panel full-width">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-diagram-project"></i> Deep Learning Pipeline Architecture</h3>
+                    </div>
+                    <div class="architecture-grid">
+                        <div class="arch-card">
+                            <div class="arch-num">01</div>
+                            <h4>Grayscale Convolution</h4>
+                            <p>Input slices are downscaled to 128x128 pixels and normalized. A 3-block 2D CNN filters
+                                local textures and spatial tumor margins.</p>
+                        </div>
+                        <div class="arch-card">
+                            <div class="arch-num">02</div>
+                            <h4>Grad-CAM Backprop</h4>
+                            <p>Extracts gradients of the target class at the final convolutional block. Computes global
+                                averages to display attention mapping overlay.</p>
+                        </div>
+                        <div class="arch-card">
+                            <div class="arch-num">03</div>
+                            <h4>Softmax Classification</h4>
+                            <p>Applies exponential normalisation (Softmax) over output logits to map confidence bounds
+                                across Glioma, Meningioma, Pituitary, and Normal classifications.</p>
+                        </div>
+                    </div>
+                    <div class="tech-stack-details">
+                        <h4>Platform & Libraries Stack</h4>
+                        <div class="stack-badges">
+                            <span><i class="fa-brands fa-python"></i> Python 3.x</span>
+                            <span><i class="fa-solid fa-fire"></i> PyTorch</span>
+                            <span><i class="fa-solid fa-flask"></i> Flask Backend</span>
+                            <span><i class="fa-solid fa-chart-pie"></i> Chart.js</span>
+                            <span><i class="fa-solid fa-crop-simple"></i> OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check toast-icon" id="toast-icon"></i>
+        <span id="toast-msg">Notification Message</span>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
